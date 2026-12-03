@@ -1,0 +1,12 @@
+import {
+  "f4ah6o/qmux",
+  "moonbitlang/core/buffer",
+}
+
+options(
+  link: { "js": { "format": "cjs" } },
+)
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "-all+js"

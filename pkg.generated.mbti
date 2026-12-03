@@ -1,0 +1,91 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "f4ah6o/qmux"
+
+// Values
+
+// Errors
+#derive(Eq)
+pub suberror QmuxError {
+  Local(String)
+  Transport(Int64, Int64)
+}
+
+// Types and methods
+pub struct Connection {
+  // private fields
+}
+pub fn Connection::close(Self, Int64, reason? : String) -> Unit raise QmuxError
+pub fn Connection::end_input(Self) -> Unit raise QmuxError
+pub fn Connection::grant_data(Self, Int64) -> Unit raise QmuxError
+pub fn Connection::grant_stream_data(Self, Int64, Int64) -> Unit raise QmuxError
+pub fn Connection::grant_streams(Self, Direction, Int64) -> Unit raise QmuxError
+pub fn Connection::new(Role, parameters? : Parameters, now_ms? : Int64) -> Self raise QmuxError
+pub fn Connection::open_stream(Self, Direction) -> Int64? raise QmuxError
+pub fn Connection::peer_opened(Self, Direction) -> Int64
+pub fn Connection::phase(Self) -> Phase
+pub fn Connection::ping(Self, Int64) -> Unit raise QmuxError
+pub fn Connection::receive(Self, BytesView, (Event) -> Unit, now_ms? : Int64) -> Unit raise QmuxError
+pub fn Connection::record_sent(Self, Int64) -> Unit
+pub fn Connection::reset_stream(Self, Int64, Int64) -> Unit raise QmuxError
+pub fn Connection::reset_stream_at(Self, Int64, Int64, Int64) -> Unit raise QmuxError
+pub fn Connection::send_datagram(Self, BytesView) -> Unit raise QmuxError
+pub fn Connection::stop_sending(Self, Int64, Int64) -> Unit raise QmuxError
+pub fn Connection::take_output(Self) -> Array[Bytes]
+pub fn Connection::tick(Self, Int64) -> Bool
+pub fn Connection::transport_closed(Self) -> Unit
+pub fn Connection::write(Self, Int64, BytesView, fin? : Bool) -> Int32 raise QmuxError
+
+#derive(Eq)
+pub(all) enum Direction {
+  Bidi
+  Uni
+}
+
+#derive(Eq)
+pub(all) enum Event {
+  Ready(Parameters)
+  Data(Int64, Bytes, Bool)
+  Reset(Int64, Int64, Int64)
+  ResetAt(Int64, Int64, Int64, Int64)
+  Stopped(Int64, Int64)
+  DataBlocked(Int64)
+  StreamDataBlocked(Int64, Int64)
+  StreamsBlocked(Direction, Int64)
+  Credit
+  Datagram(Bytes)
+  Pong(Int64)
+  PeerClosed(Bool, Int64, Int64, String)
+}
+
+#derive(Eq)
+pub(all) struct Parameters {
+  idle_timeout_ms : Int64
+  max_data : Int64
+  bidi_local : Int64
+  bidi_remote : Int64
+  uni : Int64
+  streams_bidi : Int64
+  streams_uni : Int64
+  max_record_size : Int64
+  max_datagram_frame_size : Int64
+  reset_stream_at : Bool
+}
+pub fn Parameters::default() -> Self
+
+#derive(Eq)
+pub(all) enum Phase {
+  Handshake
+  Active
+  Closing
+  Closed
+}
+
+#derive(Eq)
+pub(all) enum Role {
+  Client
+  Server
+}
+
+// Type aliases
+
+// Traits
